@@ -120,12 +120,9 @@ before sharing any revision, including edge builds.
 
 ## First edge release
 
-The planned source repository is [hiigami/opaca](https://github.com/hiigami/opaca).
-Review the release branch and its history before making the repository
-public. Keep local screenshots, test logs, handoff archives and private
-projects out of the release. Enable [GitHub private reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository)
-and verify the form from a non-maintainer account without filing a report.
-Update SECURITY.md with the verified route.
+The source repository is [hiigami/opaca](https://github.com/hiigami/opaca).
+Keep private files out of release history. Verify the private reporting
+route in [SECURITY.md](../SECURITY.md) without filing a test advisory.
 Before uploading to edge, verify signed-out access to the matching source
 bundle and checksum on the [releases page](https://github.com/hiigami/opaca/releases).
 Record the exact download link alongside the snap. To run the current

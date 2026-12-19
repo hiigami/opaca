@@ -11,10 +11,9 @@ synthetic document. Omit original files, project history, replacement text,
 sensitive filenames and desktop screenshots. Do not post confidential
 material in public issues.
 
-The planned reporting channel is GitHub private vulnerability reporting
-for `hiigami/opaca`. It is pending activation. Before distribution, verify
-that a non-maintainer can open the private report form and replace this
-notice with the verified link.
+[Report a vulnerability privately](https://github.com/hiigami/opaca/security/advisories/new)
+through GitHub. Sign in to submit a report. Include only the minimum
+details needed to reproduce the problem with synthetic data.
 
 ## What to protect
 

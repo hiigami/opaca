@@ -2,7 +2,13 @@
 
 Redact sensitive information in PDFs and images
 
-**Experimental local build. Use synthetic data until the release gaps in [STATUS.md](STATUS.md) are closed.** The editor creates a private project and a separate, rasterized recipient copy. These files serve different purposes.
+**Experimental prerelease for trusted synthetic documents only.**
+Do not open untrusted files or use Opaca for confidential material.
+Read the [security assessment](STATUS.md) before testing.
+The [v0.1.0 prerelease](https://github.com/hiigami/opaca/releases/tag/v0.1.0)
+provides the complete source bundle and SHA-256 checksum.
+
+The editor creates a private project and a separate, rasterized recipient copy. These files serve different purposes.
 
 The first edge target is Ubuntu 26.04 LTS on amd64 with GNOME Wayland.
 Ubuntu 24.04 Wayland is a secondary test target. Xwayland is best effort,

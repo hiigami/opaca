@@ -83,12 +83,14 @@ results do not demonstrate safe handling of untrusted documents.
   warnings remain. Registry withdrawal checks were incomplete. This is
   an upstream dependency screen, not a binary inventory.
 
-### Before publishing
+### Release decision
 
-1. Obtain verified provider fixes or record a maintainer decision on
-   each remaining risk for this limited edge scope. Do not infer
-   production readiness from edge acceptance. Rebuild and requalify
-   after application or runtime changes.
-2. Verify public access to the matching source and checksum. Activate
-   and verify private security reporting. Confirm Store ownership and
-   channel status from a regular terminal before any upload.
+The maintainer accepted the residual Poppler, Cairo, Glycin and dependency
+risks described above for v0.1.0 experimental edge testing with trusted
+synthetic documents only. This limit is guidance for testers. Opaca cannot
+detect whether an input is trustworthy. The decision does not cover
+production use or promotion to stable.
+
+Verify the public source archive and checksum, private reporting route,
+publisher account and release channel before upload. Reassess after any
+application or runtime change.
