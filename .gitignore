@@ -1,0 +1,22 @@
+/.local-build/
+/target/
+*.redact
+*.opaca
+__pycache__/
+/fixtures/
+/out/
+/out-*/
+
+# Local test captures, design handoff and development notes
+/evidence/
+/opaca-rebrand.zip
+/redaction-studio-codex.md
+
+# Snapcraft build products
+/*.snap
+/parts/
+/prime/
+/stage/
+
+# Local Codex automation
+/tmp/codex-loop/

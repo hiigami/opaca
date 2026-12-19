@@ -1,0 +1,105 @@
+name: opaca
+title: Opaca
+base: core26
+version: '0.1.0'
+license: GPL-3.0-only
+grade: devel
+confinement: strict
+summary: Redact sensitive information in PDFs and images
+description: |
+  Cover or replace visible content locally, review each page and export a
+  flattened PDF or PNG. Search works on selectable text. Check scans and
+  repeated content manually. Private projects contain unencrypted edit history.
+  Experimental build for synthetic documents only.
+
+platforms:
+  amd64:
+
+# GTK claims this application ID for single-instance activation and file opens.
+slots:
+  opaca-dbus:
+    interface: dbus
+    bus: session
+    name: io.snapcraft.opaca
+
+apps:
+  opaca:
+    command: usr/bin/opaca
+    extensions: [gnome]
+    plugs: [home]
+    slots: [opaca-dbus]
+
+# The parser starts with an empty environment and reads these fixed paths.
+layout:
+  /usr/share/fonts:
+    bind: $SNAP/gnome-platform/usr/share/fonts
+  /etc/fonts:
+    bind: $SNAP/gnome-platform/etc/fonts
+  /usr/share/fontconfig:
+    bind: $SNAP/gnome-platform/usr/share/fontconfig
+  /usr/share/poppler:
+    bind: $SNAP/usr/share/poppler
+
+parts:
+  # gnome-core26 rev 40 still provides Pango 1.58.2. Keep the entire
+  # library family together until the platform carries the fixes.
+  opaca-pango:
+    plugin: nil
+    source: https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz
+    source-checksum: sha256/bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac
+    build-packages:
+      - build-essential
+      - meson
+      - ninja-build
+      - pkg-config
+      - libglib2.0-dev
+      - libharfbuzz-dev
+      - libfribidi-dev
+      - libcairo2-dev
+      - libfontconfig1-dev
+      - libfreetype-dev
+      - libthai-dev
+      - libxft-dev
+      - libxrender-dev
+    override-build: |
+      set -eu
+      # Use one matching set of compiler headers and Meson dependencies.
+      # The extension's SDK adds a second glibc include tree via pkg-config.
+      export PATH=/usr/bin:/bin
+      unset PKG_CONFIG_PATH PKG_CONFIG_SYSROOT_DIR CMAKE_PREFIX_PATH LD_LIBRARY_PATH PYTHONPATH PYTHONHOME
+      meson setup obj . --prefix=/usr --libdir=lib/opaca-pango \
+        --wrap-mode=nofallback --buildtype=release -Dbuild-testsuite=false \
+        -Ddocumentation=false -Dintrospection=disabled -Dbuild-examples=false \
+        -Dcairo=enabled -Dfontconfig=enabled -Dfreetype=enabled -Dlibthai=enabled \
+        -Dxft=enabled -Dsysprof=disabled
+      meson compile -C obj
+      meson install -C obj --no-rebuild --destdir "$CRAFT_PART_BUILD/pango-install"
+      for lib in pango pangocairo pangoft2 pangoxft; do
+        file="lib$lib-1.0.so.0"
+        install -Dm644 "pango-install/usr/lib/opaca-pango/$file" "$CRAFT_PART_INSTALL/usr/lib/opaca-pango/$file"
+      done
+      install -Dm644 COPYING "$CRAFT_PART_INSTALL/usr/share/doc/opaca/pango-COPYING"
+      install -Dm644 /usr/share/common-licenses/LGPL-2.1 "$CRAFT_PART_INSTALL/usr/share/doc/opaca/LGPL-2.1"
+  opaca:
+    plugin: nil
+    source: .
+    build-packages:
+      - cargo
+      - rustc
+      - build-essential
+      - pkg-config
+      - python3-pil
+      - poppler-data
+      - libglib2.0-dev-bin
+      - libgtk-4-dev
+      - libadwaita-1-dev
+      - libpoppler-glib-dev
+      - libseccomp-dev
+      - libcairo2-dev
+      - libpango1.0-dev
+      - libfontconfig1-dev
+      - zlib1g-dev
+      - libjpeg-turbo8-dev
+    stage-packages: [poppler-data]
+    override-build: |
+      sh snap/build.sh

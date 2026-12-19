@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Opaca
+Comment=Redact sensitive information in PDFs and images
+Comment[es]=Oculta datos confidenciales en archivos PDF e imágenes
+Exec=opaca %f
+Icon=${SNAP}/meta/gui/icon.png
+Categories=Graphics;
+MimeType=application/pdf;image/png;image/jpeg;
+StartupNotify=true
