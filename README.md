@@ -1,5 +1,7 @@
 # Opaca for Ubuntu
 
+[![Sponsor hiigami on GitHub](https://img.shields.io/badge/Sponsor-%E2%99%A5-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/hiigami)
+
 Redact sensitive information in PDFs and images
 
 **Experimental prerelease for trusted synthetic documents only.**
